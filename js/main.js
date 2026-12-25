@@ -11,7 +11,7 @@
 
   var $ = function (sel, root) { return (root || document).querySelector(sel); };
   var $$ = function (sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); };
-  var EMAIL = 'seoung7039@naver.com';
+  var EMAIL = 'primecargo114@naver.com';
   var PHONE = '010-8722-1200';
 
   /* ---------------------------------------------------------------- 1. 헤더 스크롤 상태 */
