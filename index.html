@@ -8,6 +8,7 @@
 <meta name="theme-color" content="#071124">
 <meta name="author" content="프라임 특수운송">
 <meta name="robots" content="index, follow">
+<meta name="naver-site-verification" content="39038f46a6db5848d398d0b7e4709194d64873f1" />
 <link rel="canonical" href="https://xn--oi2bk6qgkai6mx3a336blyd.com/">
 
 <!-- Open Graph / 공유 미리보기 -->
@@ -71,6 +72,7 @@
   <symbol id="i-tree-palm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 8c0-2.76-2.46-5-5.5-5S2 5.24 2 8h2l1-1 1 1h4" /> <path d="M13 7.14A5.82 5.82 0 0 1 16.5 6c3.04 0 5.5 2.24 5.5 5h-3l-1-1-1 1h-3" /> <path d="M5.89 9.71c-2.15 2.15-2.3 5.47-.35 7.43l4.24-4.25.7-.7.71-.71 2.12-2.12c-1.95-1.96-5.27-1.8-7.42.35" /> <path d="M11 15.5c.5 2.5-.17 4.5-1 6.5h4c2-5.5-.5-12-1-14" /></symbol>
   <symbol id="i-phone-call" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" /> <path d="M14.05 2a9 9 0 0 1 8 7.94" /> <path d="M14.05 6A5 5 0 0 1 18 10" /></symbol>
   <symbol id="i-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2" /> <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" /></symbol>
+  <symbol id="i-send" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z" /> <path d="m21.854 2.147-10.94 10.939" /></symbol>
   <symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" /> <polyline points="12 6 12 12 16 14" /></symbol>
   <symbol id="i-headset" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-5Zm0 0a9 9 0 1 1 18 0m0 0v5a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3Z" /> <path d="M21 16v2a4 4 0 0 1-4 4h-5" /></symbol>
   <symbol id="i-arrow-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /></symbol>
@@ -1236,11 +1238,12 @@
 
       <p class="quote-note">
         <svg class="ico" aria-hidden="true"><use href="#i-lock"></use></svg>
-        <span>입력하신 내용은 서버에 저장되지 않습니다. 이메일 문의 또는 복사한 내용으로만 전달되며, 다른 곳으로 보내지지 않습니다.</span>
+        <span>입력하신 내용은 견적 상담 목적으로만 사용되며, ‘견적 문의 바로 보내기’를 누르면 안전한 문의 전송 서비스(Formspree)를 통해 대표 이메일로 전달됩니다. 서버에 따로 저장되지 않으며 다른 곳으로 보내지지 않습니다.</span>
       </p>
     </div>
 
     <form class="quote-form reveal" id="quoteForm" novalidate aria-label="빠른 견적 문의 작성">
+      <input type="text" name="_gotcha" class="quote-form__trap" tabindex="-1" autocomplete="off" aria-hidden="true">
       <div class="quote-form__grid">
         <div class="field" data-field="from">
           <label for="q-from">출발지 <span class="req" aria-hidden="true">*</span></label>
@@ -1288,7 +1291,11 @@
       <pre class="quote-preview" id="quotePreview" aria-live="polite"></pre>
 
       <div class="quote-actions">
-        <button type="button" class="btn btn-gold" id="btnMail">
+        <button type="button" class="btn btn-gold" id="btnSend">
+          <svg class="ico" aria-hidden="true"><use href="#i-send"></use></svg>
+          <span>견적 문의 바로 보내기</span>
+        </button>
+        <button type="button" class="btn btn-copy" id="btnMail">
           <svg class="ico" aria-hidden="true"><use href="#i-mail"></use></svg>
           <span>이메일로 문의 보내기</span>
         </button>
@@ -1304,8 +1311,8 @@
 
       <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
       <p class="quote-form__note">
-        ‘이메일로 문의 보내기’를 누르면 메일 앱에 제목과 본문이 채워진 창이 열립니다.
-        메일 앱이 열리지 않거나 문자로 보내려면 ‘내용 복사하기’를 눌러 010-8722-1200으로 보내 주세요.
+        ‘견적 문의 바로 보내기’를 누르면 입력하신 내용이 대표 이메일로 바로 전송됩니다.
+        ‘이메일로 문의 보내기’는 메일 앱에 제목과 본문이 채워진 창을 열고, 메일 앱이 열리지 않거나 문자로 보내려면 ‘내용 복사하기’를 눌러 010-8722-1200으로 보내 주세요.
       </p>
     </form>
 

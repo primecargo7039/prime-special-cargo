@@ -3,7 +3,7 @@
    - 모바일 메뉴 / 스크롤 상태 / 섹션 하이라이트 / 등장 애니메이션
    - 보유 차량 탭 & 실제 운송 사례 탭
    - 사진 라이트박스 (data-gallery 그룹별 이전·다음)
-   - 빠른 견적 문의 (mailto 자동 작성 + 원클릭 복사)
+   - 빠른 견적 문의 (Formspree 바로 보내기 + mailto 자동 작성 + 원클릭 복사)
    외부 라이브러리 없이 동작합니다.
    ========================================================================== */
 (function () {
@@ -232,6 +232,9 @@
   }
 
   /* ---------------------------------------------------------------- 7. 빠른 견적 문의 */
+  /* [견적 문의 바로 보내기]는 Formspree 폼 엔드포인트로 JSON POST 합니다.
+     (미니앱 버전은 외부 네트워크가 막혀 있어 같은 앱의 백엔드 api/quote 가 Formspree로 중계합니다.) */
+  var QUOTE_ENDPOINT = 'https://formspree.io/f/moewraaj';
   var form = $('#quoteForm');
   if (form) {
     var fields = {
@@ -244,10 +247,14 @@
     };
     var preview = $('#quotePreview');
     var statusEl = $('#formStatus');
+    var btnSend = $('#btnSend');
     var btnMail = $('#btnMail');
     var btnCopy = $('#btnCopy');
+    var gotcha = form.querySelector('input[name="_gotcha"]');
+    var sendLabel = btnSend ? btnSend.querySelector('span') : null;
     var requiredKeys = ['from', 'to', 'type'];
     var EMPTY = '(미입력)';
+    var sending = false;
 
     var val = function (key) {
       var el = fields[key];
@@ -282,7 +289,16 @@
       return {
         subject: subject,
         body: bodyText,
-        text: '제목: ' + subject + '\n\n' + bodyText
+        text: '제목: ' + subject + '\n\n' + bodyText,
+        payload: {
+          _subject: subject,
+          '출발지': from || EMPTY,
+          '도착지': to || EMPTY,
+          '화물 종류': type || EMPTY,
+          '운송 일정': date || EMPTY,
+          '화물 상세': memo || EMPTY,
+          '연락처': contact || EMPTY
+        }
       };
     };
 
@@ -294,6 +310,21 @@
       if (!statusEl) return;
       statusEl.textContent = message || '';
       statusEl.classList.toggle('is-error', !!isError);
+    };
+
+    var setSending = function (busy) {
+      sending = busy;
+      if (!btnSend) return;
+      btnSend.disabled = busy;
+      if (sendLabel) sendLabel.textContent = busy ? '보내는 중…' : '견적 문의 바로 보내기';
+    };
+
+    var errorDetail = function (data) {
+      if (!data) return '';
+      if (Array.isArray(data.errors) && data.errors.length) {
+        return data.errors.map(function (e) { return e && e.message ? e.message : ''; }).filter(Boolean).join(' ');
+      }
+      return data.error ? String(data.error) : '';
     };
 
     var clearInvalid = function (key) {
@@ -364,6 +395,49 @@
       el.addEventListener('input', handler);
       el.addEventListener('change', handler);
     });
+
+    if (btnSend) {
+      btnSend.addEventListener('click', function () {
+        if (!validate()) {
+          setStatus('출발지·도착지·화물 종류를 먼저 입력해 주세요.', true);
+          return;
+        }
+        if (sending) return;
+        if (!QUOTE_ENDPOINT || QUOTE_ENDPOINT.indexOf('TOKEN') !== -1) {
+          setStatus('견적 문의 바로 보내기가 아직 준비되지 않았습니다. ‘이메일로 문의 보내기’ 또는 ‘내용 복사하기’를 이용해 주세요.', true);
+          return;
+        }
+
+        var payload = buildQuote().payload;
+        if (gotcha) payload._gotcha = gotcha.value;
+
+        setSending(true);
+        setStatus('견적 문의를 보내는 중입니다…');
+
+        var failMessage = '견적 문의를 보내지 못했습니다. 잠시 후 다시 시도하시거나 ‘이메일로 문의 보내기’, ‘내용 복사하기’, 전화 ' + PHONE + '을 이용해 주세요.';
+
+        fetch(QUOTE_ENDPOINT, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+          body: JSON.stringify(payload)
+        }).then(function (res) {
+          return res.json().catch(function () { return null; }).then(function (data) {
+            return { ok: res.ok, data: data };
+          });
+        }).then(function (result) {
+          if (result.ok && (!result.data || result.data.ok !== false)) {
+            setStatus('견적 문의를 보냈습니다. 확인 후 빠르게 연락드리겠습니다. 급하시면 ' + PHONE + '으로 전화 주세요.');
+          } else {
+            if (window.console && console.warn) console.warn('견적 문의 전송 오류:', errorDetail(result.data), result.data);
+            setStatus(failMessage, true);
+          }
+        }, function () {
+          setStatus('네트워크 연결이 원활하지 않아 문의를 보내지 못했습니다. ‘이메일로 문의 보내기’, ‘내용 복사하기’, 전화 ' + PHONE + '을 이용해 주세요.', true);
+        }).then(function () {
+          setSending(false);
+        });
+      });
+    }
 
     if (btnMail) {
       btnMail.addEventListener('click', function () {
