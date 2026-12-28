@@ -1127,6 +1127,46 @@ button { font: inherit; color: inherit; }
 .fleet-callout p { flex: 1 1 320px; font-size: 0.98rem; line-height: 1.65; color: #e6ecf7; }
 .fleet-callout strong { color: var(--gold-light); }
 
+/* ---------- 9b. 특수화물 창고·보관 ---------- */
+.warehouse__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.04fr) minmax(0, 0.96fr);
+  gap: clamp(28px, 4.8vw, 64px);
+  align-items: center;
+}
+.warehouse__figure { min-width: 0; }
+.warehouse__list {
+  display: grid;
+  gap: 12px;
+  margin-top: 24px;
+}
+.warehouse__list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 14px 16px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 15px;
+  background: rgba(255, 255, 255, 0.045);
+}
+.warehouse__list .ico { width: 22px; height: 22px; margin-top: 2px; color: var(--gold-light); }
+.warehouse__list strong { display: block; margin-bottom: 3px; font-size: 0.98rem; font-weight: 700; color: var(--white); line-height: 1.4; }
+.warehouse__list span { display: block; font-size: 0.86rem; line-height: 1.6; color: #9fb0ca; }
+.warehouse__callout {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px 20px;
+  margin-top: 22px;
+  padding: 18px 20px;
+  border: 1px solid rgba(214, 164, 62, 0.42);
+  border-radius: 18px;
+  background: linear-gradient(90deg, rgba(214, 164, 62, 0.16) 0%, rgba(214, 164, 62, 0.04) 100%);
+}
+.warehouse__callout p { flex: 1 1 240px; font-size: 0.94rem; line-height: 1.65; color: #e6ecf7; }
+.warehouse__callout strong { color: var(--gold-light); }
+
 /* ---------- 10. 운송 프로세스 ---------- */
 .steps {
   display: flex;
@@ -1678,6 +1718,7 @@ a.contact-item:hover {
   .hero__media { order: 2; }
 
   .about__grid { grid-template-columns: minmax(0, 1fr); }
+  .warehouse__grid { grid-template-columns: minmax(0, 1fr); }
   .services__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .cases-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 
@@ -1739,6 +1780,8 @@ a.contact-item:hover {
   .fleet-specs { grid-template-columns: minmax(0, 1fr); }
   .fleet-callout { padding: 18px; }
   .fleet-callout .btn { width: 100%; }
+  .warehouse__callout { padding: 16px; }
+  .warehouse__callout .btn { width: 100%; }
   .shot__zoom { opacity: 1; transform: none; }
 
   .step { flex: 0 1 100%; max-width: 520px; }
